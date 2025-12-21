@@ -11,20 +11,37 @@
 
   {{-- ✅ Navbar Global --}}
   <nav class="bg-blue-700 text-white px-6 py-3 flex justify-between items-center shadow-md">
-    <div class="flex items-center space-x-3">
-      <img src="{{ asset('images/logo.png') }}" alt="Logo Kelurahan" class="w-12 h-12 object-contain">
-      <h1 class="text-xl font-semibold tracking-wide">Kelurahan</h1>
-    </div>
-    <div class="space-x-6 flex items-center">
-      <span class="text-sm opacity-90">Halo, {{ Auth::user()->name ?? 'Admin' }}</span>
-      <form action="{{ route('logout') }}" method="POST" class="inline">
-        @csrf
-        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-md text-sm transition">
-          Logout
-        </button>
-      </form>
-    </div>
+      {{-- Logo dan Judul --}}
+      <div class="flex items-center space-x-3">
+          <img src="{{ asset('images/logo.png') }}" alt="Logo Kelurahan" class="w-12 h-12 object-contain">
+          <h1 class="text-xl font-semibold tracking-wide">Kelurahan</h1>
+      </div>
+
+      {{-- Menu Navigasi --}}
+      <div class="flex items-center space-x-6">
+          <a href="{{ route('dashboard') }}" 
+            class="text-sm font-medium px-3 py-1 rounded-md hover:bg-blue-600 transition
+            {{ request()->routeIs('dashboard') ? 'bg-blue-800' : '' }}">
+            Dashboard
+          </a>
+
+          <a href="{{ route('penduduk.index') }}" 
+            class="text-sm font-medium px-3 py-1 rounded-md hover:bg-blue-600 transition
+            {{ request()->routeIs('penduduk.*') ? 'bg-blue-800' : '' }}">
+            Penduduk
+          </a>
+
+          {{-- Informasi user dan logout --}}
+          <span class="text-sm opacity-90">Halo, {{ Auth::user()->name ?? 'Admin' }}</span>
+          <form action="{{ route('logout') }}" method="POST" class="inline">
+              @csrf
+              <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-md text-sm transition">
+                  Logout
+              </button>
+          </form>
+      </div>
   </nav>
+
 
   {{-- ✅ Konten Halaman --}}
   <main class="flex-grow p-10 flex flex-col items-center">
