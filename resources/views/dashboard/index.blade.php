@@ -13,11 +13,11 @@
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
     @php
         $suratList = [
-            ['kode' => 'kematian', 'nama' => 'Surat Keterangan Kematian', 'color' => 'red-600', 'desc' => 'Catat laporan kematian warga secara resmi.'],
-            ['kode' => 'kelahiran', 'nama' => 'Surat Keterangan Kelahiran', 'color' => 'sky-500', 'desc' => 'Input data kelahiran warga kelurahan.'],
-            ['kode' => 'domisili', 'nama' => 'Surat Keterangan Domisili', 'color' => 'indigo-600', 'desc' => 'Ajukan surat domisili warga.'],
-            ['kode' => 'pernikahan', 'nama' => 'Surat Keterangan Pernikahan', 'color' => 'yellow-500', 'desc' => 'Input dan verifikasi data pernikahan.'],
-            ['kode' => 'update', 'nama' => 'Update Data Penduduk', 'color' => 'gray-600', 'desc' => 'Perbarui data kependudukan warga.'],
+            ['kode' => 'domisili', 'nama' => 'Surat Domisili', 'desc' => 'Ajukan surat domisili untuk warga yang berdomisili di wilayah kelurahan.'],
+            ['kode' => 'pernikahan', 'nama' => 'Surat Pernikahan', 'desc' => 'Input dan verifikasi data surat pernikahan warga.'],
+            ['kode' => 'kelahiran', 'nama' => 'Akte Kelahiran', 'desc' => 'Input data kelahiran warga kelurahan.'],
+            ['kode' => 'kematian', 'nama' => 'Surat Kematian', 'desc' => 'Catat laporan kematian warga secara resmi.'],
+            ['kode' => 'update', 'nama' => 'Update Data Penduduk', 'desc' => 'Perbarui data kependudukan atau dokumen penting warga.'],
         ];
 
         $routeNames = [
@@ -31,8 +31,8 @@
 
     @foreach ($suratList as $surat)
       <a href="{{ route($routeNames[$surat['kode']]) }}"
-         class="bg-white border-t-4 border-{{ $surat['color'] }} rounded-xl shadow-md hover:shadow-lg hover:-translate-y-1 transition transform p-6 w-64 text-center">
-        <h3 class="text-lg font-semibold text-{{ $surat['color'] }} mb-2">{{ $surat['nama'] }}</h3>
+         class="bg-white border-t-4 border-blue-600 rounded-xl shadow-md hover:shadow-lg hover:-translate-y-1 hover:border-blue-700 transition transform p-6 w-64 text-center">
+        <h3 class="text-lg font-semibold text-blue-700 mb-2">{{ $surat['nama'] }}</h3>
         <p class="text-sm text-gray-500">{{ $surat['desc'] }}</p>
       </a>
     @endforeach

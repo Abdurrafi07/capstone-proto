@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.form')
 
 @section('title', 'Preview Surat Keterangan Kematian')
 
@@ -103,28 +103,37 @@
             </div>
         </div>
 
-        {{-- Tombol bawah --}}
-        <div class="text-center mt-4">
-            <a href="{{ url()->previous() }}" class="btn btn-secondary px-4">Batal</a>
+{{-- Tombol bawah --}}
+<div class="text-center mt-4">
+    {{-- Tombol kembali ke form --}}
+    <a href="{{ url('surat/kematian') }}" class="btn btn-secondary px-4">
+        &larr; Kembali ke Form
+    </a>
 
-            {{-- Tombol Download PDF --}}
-            <form action="{{ route('surat.download', ['jenis' => 'kematian']) }}" method="POST" style="display:inline;">
-                @csrf
-                @foreach ($data as $key => $value)
-                    @if(is_array($value))
-                        @foreach($value as $subKey => $subValue)
-                            <input type="hidden" name="{{ $key }}[{{ $subKey }}]" value="{{ $subValue }}">
-                        @endforeach
-                    @else
-                        <input type="hidden" name="{{ $key }}" value="{{ $value }}">
-                    @endif
+    {{-- Tombol batal ke dashboard --}}
+    <a href="{{ url('dashboard') }}" class="btn btn-danger px-4">
+        Batal ke Dashboard
+    </a>
+
+    <!-- {{-- Tombol Download PDF --}}
+    <form action="{{ route('surat.download', ['jenis' => 'kematian']) }}" method="POST" style="display:inline;">
+        @csrf
+        @foreach ($data as $key => $value)
+            @if(is_array($value))
+                @foreach($value as $subKey => $subValue)
+                    <input type="hidden" name="{{ $key }}[{{ $subKey }}]" value="{{ $subValue }}">
                 @endforeach
-                <button type="submit" class="btn btn-primary px-4">Download PDF</button>
-            </form>
+            @else
+                <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+            @endif
+        @endforeach
+        <button type="submit" class="btn btn-primary px-4">Download PDF</button>
+    </form> -->
 
-            {{-- Tombol Print --}}
-            <button onclick="printSurat()" class="btn btn-success px-4">Print Langsung</button>
-        </div>
+    {{-- Tombol Print --}}
+    <button onclick="printSurat()" class="btn btn-success px-4">Print Langsung</button>
+</div>
+
     </div>
 </div>
 

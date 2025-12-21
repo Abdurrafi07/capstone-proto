@@ -30,10 +30,17 @@ class Penduduk extends Model
         'nama_ibu',
         'golongan_darah',
         'kewarganegaraan',
+        'alamat_id',
+        'is_wafat',
     ];
 
     public function kartuKeluarga()
     {
         return $this->belongsTo(KartuKeluarga::class, 'no_kk', 'no_kk');
+    }
+
+    public function alamat()
+    {
+        return $this->belongsTo(Alamat::class, 'alamat_id');
     }
 }

@@ -7,7 +7,7 @@
   <title>@yield('title', 'Kelurahan Dashboard')</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 font-sans min-h-screen">
+<body class="bg-gray-100 font-sans min-h-screen flex flex-col">
 
   {{-- ✅ Navbar Global --}}
   <nav class="bg-blue-700 text-white px-6 py-3 flex justify-between items-center shadow-md">
@@ -27,12 +27,12 @@
   </nav>
 
   {{-- ✅ Konten Halaman --}}
-  <main class="p-10 flex flex-col items-center">
+  <main class="flex-grow p-10 flex flex-col items-center">
     @yield('content')
   </main>
 
-  {{-- ✅ Footer Global --}}
-  <footer class="text-center text-gray-500 text-sm mt-10 mb-4">
+  {{-- ✅ Footer Global (Sticky) --}}
+  <footer class="bg-white text-center text-gray-500 text-sm py-3 shadow-inner mt-auto">
     © 2025 Kelurahan — Sistem Informasi Kelurahan
   </footer>
 

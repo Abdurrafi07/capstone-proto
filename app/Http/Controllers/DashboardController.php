@@ -5,12 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\KartuKeluarga;
 use App\Models\Penduduk;
+use App\Models\Alamat;
 
 class DashboardController extends Controller
 {
-    /**
-     * Tampilkan halaman dashboard utama.
-     */
     public function index()
     {
         $totalKK = KartuKeluarga::count();
@@ -21,58 +19,76 @@ class DashboardController extends Controller
 
     public function formKematian()
     {
-        return view('surat.kematian');
+        return view('surat.kematian', [
+            'jenis' => 'kematian'
+        ]);
     }
 
     public function formKelahiran()
     {
-        return view('dashboard.surat.kelahiran');
+        return view('surat.kelahiran', [
+            'jenis' => 'kelahiran'
+        ]);
     }
 
     public function formDomisili()
     {
-        return view('dashboard.surat.domisili');
+        return view('surat.domisili', [
+            'jenis' => 'domisili'
+        ]);
     }
 
     public function formPernikahan()
     {
-        return view('dashboard.surat.pernikahan');
+        return view('surat.pernikahan', [
+            'jenis' => 'pernikahan'
+        ]);
     }
 
     public function formUpdate()
     {
-        return view('dashboard.surat.update');
+        return view('surat.update');
     }
 
-    /**
-     * Tampilkan daftar semua KK.
-     */
     public function kartuKeluarga()
     {
         $kk = KartuKeluarga::withCount('penduduk')->paginate(10);
         return view('dashboard.kartu_keluarga', compact('kk'));
     }
 
-    /**
-     * Tampilkan daftar semua penduduk.
-     */
     public function penduduk()
     {
         $penduduk = Penduduk::with('kartuKeluarga')->paginate(10);
         return view('dashboard.penduduk', compact('penduduk'));
     }
 
-    /**
-     * Cari penduduk berdasarkan NIK (auto-fill form surat).
-     */
-    public function cariPenduduk($nik)
-    {
-        $data = Penduduk::with('kartuKeluarga')->where('nik', $nik)->first();
+    // public function cariPenduduk($nik)
+    // {
+    //     $data = Penduduk::with(['kartuKeluarga', 'alamat'])->where('nik', $nik)->first();
 
-        if (!$data) {
-            return response()->json(['message' => 'Data penduduk tidak ditemukan'], 404);
-        }
+    //     if (!$data) {
+    //         return response()->json(['message' => 'Data penduduk tidak ditemukan'], 404);
+    //     }
 
-        return response()->json($data);
-    }
+    //     // Gabungkan alamat lengkap jadi satu string biar mudah dibaca di form
+    //     $alamatLengkap = null;
+    //     if ($data->alamat) {
+    //         $a = $data->alamat;
+    //         $alamatLengkap = trim("{$a->nama_jalan} RT {$a->rt}/RW {$a->rw}, Kel. {$a->kelurahan}, Kec. {$a->kecamatan}, {$a->kota}, {$a->provinsi}, {$a->kode_pos}");
+    //     }
+
+    //     // Tambahkan properti alamat_lengkap ke JSON
+    //     return response()->json([
+    //         'nik' => $data->nik,
+    //         'no_kk' => $data->no_kk,
+    //         'nama' => $data->nama,
+    //         'jenis_kelamin' => $data->jenis_kelamin,
+    //         'tempat_lahir' => $data->tempat_lahir,
+    //         'tanggal_lahir' => $data->tanggal_lahir,
+    //         'agama' => $data->agama,
+    //         'pekerjaan' => $data->pekerjaan,
+    //         'alamat' => $alamatLengkap,
+    //         'kartu_keluarga' => $data->kartuKeluarga,
+    //     ]);
+    // }
 }

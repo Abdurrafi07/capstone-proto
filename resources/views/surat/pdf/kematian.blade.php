@@ -96,15 +96,29 @@
       padding-bottom: 1px;
     }
 
-    .label {
-      display: inline-block;
-      width: 130px;
+    /* --- BARIS DATA RAPIH DENGAN TITIK DUA --- */
+    .row {
+      display: table;
+      width: 100%;
+      margin: 1px 0;
+    }
+
+    .cell-label {
+      display: table-cell;
+      width: 150px;
       font-weight: bold;
       vertical-align: top;
     }
 
-    .section p {
-      margin: 1px 0;
+    .cell-sep {
+      display: table-cell;
+      width: 10px;
+      text-align: center;
+    }
+
+    .cell-value {
+      display: table-cell;
+      vertical-align: top;
     }
 
     /* --- TANDA TANGAN --- */
@@ -127,7 +141,6 @@
     .ttd-space {
       height: 45px;
     }
-
   </style>
 </head>
 <body>
@@ -153,75 +166,76 @@
 
   {{-- DATA --}}
   <div class="section">
-    <p><span class="label">Nama Kepala Keluarga:</span> {{ $data['kepala_keluarga']['nama'] ?? '' }}</p>
-    <p><span class="label">Nomor Kepala Keluarga:</span> {{ $data['kepala_keluarga']['no_kk'] ?? '' }}</p>
+    <div class="row"><div class="cell-label">Nama Kepala Keluarga</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['kepala_keluarga']['nama'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Nomor Kepala Keluarga</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['kepala_keluarga']['no_kk'] ?? '' }}</div></div>
   </div>
 
+  {{-- JENAZAH --}}
   <div class="section">
     <h2>Data Jenazah</h2>
-    <p><span class="label">Nama:</span> {{ $data['jenazah']['nama'] ?? '' }}</p>
-    <p><span class="label">NIK:</span> {{ $data['jenazah']['nik'] ?? '' }}</p>
-    <p><span class="label">Jenis Kelamin:</span> {{ $data['jenazah']['jenis_kelamin'] ?? '' }}</p>
-    <p><span class="label">Tempat, Tanggal Lahir:</span> {{ $data['jenazah']['tempat_lahir'] ?? '' }}, {{ $data['jenazah']['tanggal_lahir'] ?? '' }}</p>
-    <p><span class="label">Agama:</span> {{ $data['jenazah']['agama'] ?? '' }}</p>
-    <p><span class="label">Pekerjaan:</span> {{ $data['jenazah']['pekerjaan'] ?? '' }}</p>
-    <p><span class="label">Alamat:</span> {{ $data['jenazah']['alamat'] ?? '' }}</p>
-    <p><span class="label">Anak ke:</span> {{ $data['jenazah']['anak_ke'] ?? '' }}</p>
-    <p><span class="label">Tanggal Kematian:</span> {{ $data['jenazah']['tanggal_kematian'] ?? '' }}</p>
-    <p><span class="label">Jam:</span> {{ $data['jenazah']['jam'] ?? '' }}</p>
-    <p><span class="label">Sebab:</span> {{ $data['jenazah']['sebab'] ?? '' }}</p>
-    <p><span class="label">Tempat Kematian:</span> {{ $data['jenazah']['tempat_kematian'] ?? '' }}</p>
-    <p><span class="label">Yang Menerangkan:</span> {{ $data['jenazah']['penerang'] ?? '' }}</p>
+    <div class="row"><div class="cell-label">Nama</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['jenazah']['nama'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">NIK</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['jenazah']['nik'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Jenis Kelamin</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['jenazah']['jenis_kelamin'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Tempat, Tanggal Lahir</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['jenazah']['tempat_lahir'] ?? '' }}, {{ $data['jenazah']['tanggal_lahir'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Agama</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['jenazah']['agama'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Pekerjaan</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['jenazah']['pekerjaan'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Alamat</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['jenazah']['alamat'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Anak ke</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['jenazah']['anak_ke'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Tanggal Kematian</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['jenazah']['tanggal_kematian'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Jam</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['jenazah']['jam'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Sebab</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['jenazah']['sebab'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Tempat Kematian</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['jenazah']['tempat_kematian'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Yang Menerangkan</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['jenazah']['penerang'] ?? '' }}</div></div>
   </div>
 
   {{-- AYAH --}}
   <div class="section">
     <h2>Data Ayah</h2>
-    <p><span class="label">Nama:</span> {{ $data['ayah']['nama'] ?? '' }}</p>
-    <p><span class="label">NIK:</span> {{ $data['ayah']['nik'] ?? '' }}</p>
-    <p><span class="label">Tanggal Lahir:</span> {{ $data['ayah']['tanggal_lahir'] ?? '' }}</p>
-    <p><span class="label">Pekerjaan:</span> {{ $data['ayah']['pekerjaan'] ?? '' }}</p>
-    <p><span class="label">Alamat:</span> {{ $data['ayah']['alamat'] ?? '' }}</p>
+    <div class="row"><div class="cell-label">Nama</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['ayah']['nama'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">NIK</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['ayah']['nik'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Tanggal Lahir</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['ayah']['tanggal_lahir'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Pekerjaan</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['ayah']['pekerjaan'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Alamat</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['ayah']['alamat'] ?? '' }}</div></div>
   </div>
 
   {{-- IBU --}}
   <div class="section">
     <h2>Data Ibu</h2>
-    <p><span class="label">Nama:</span> {{ $data['ibu']['nama'] ?? '' }}</p>
-    <p><span class="label">NIK:</span> {{ $data['ibu']['nik'] ?? '' }}</p>
-    <p><span class="label">Tanggal Lahir:</span> {{ $data['ibu']['tanggal_lahir'] ?? '' }}</p>
-    <p><span class="label">Pekerjaan:</span> {{ $data['ibu']['pekerjaan'] ?? '' }}</p>
-    <p><span class="label">Alamat:</span> {{ $data['ibu']['alamat'] ?? '' }}</p>
+    <div class="row"><div class="cell-label">Nama</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['ibu']['nama'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">NIK</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['ibu']['nik'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Tanggal Lahir</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['ibu']['tanggal_lahir'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Pekerjaan</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['ibu']['pekerjaan'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Alamat</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['ibu']['alamat'] ?? '' }}</div></div>
   </div>
 
   {{-- PELAPOR --}}
   <div class="section">
     <h2>Data Pelapor</h2>
-    <p><span class="label">Nama:</span> {{ $data['pelapor']['nama'] ?? '' }}</p>
-    <p><span class="label">NIK:</span> {{ $data['pelapor']['nik'] ?? '' }}</p>
-    <p><span class="label">Tanggal Lahir:</span> {{ $data['pelapor']['tanggal_lahir'] ?? '' }}</p>
-    <p><span class="label">Pekerjaan:</span> {{ $data['pelapor']['pekerjaan'] ?? '' }}</p>
-    <p><span class="label">Alamat:</span> {{ $data['pelapor']['alamat'] ?? '' }}</p>
+    <div class="row"><div class="cell-label">Nama</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['pelapor']['nama'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">NIK</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['pelapor']['nik'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Tanggal Lahir</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['pelapor']['tanggal_lahir'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Pekerjaan</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['pelapor']['pekerjaan'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Alamat</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['pelapor']['alamat'] ?? '' }}</div></div>
   </div>
 
   {{-- SAKSI I --}}
   <div class="section">
     <h2>Data Saksi I</h2>
-    <p><span class="label">Nama:</span> {{ $data['saksi1']['nama'] ?? '' }}</p>
-    <p><span class="label">NIK:</span> {{ $data['saksi1']['nik'] ?? '' }}</p>
-    <p><span class="label">Tanggal Lahir:</span> {{ $data['saksi1']['tanggal_lahir'] ?? '' }}</p>
-    <p><span class="label">Pekerjaan:</span> {{ $data['saksi1']['pekerjaan'] ?? '' }}</p>
-    <p><span class="label">Alamat:</span> {{ $data['saksi1']['alamat'] ?? '' }}</p>
+    <div class="row"><div class="cell-label">Nama</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['saksi1']['nama'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">NIK</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['saksi1']['nik'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Tanggal Lahir</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['saksi1']['tanggal_lahir'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Pekerjaan</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['saksi1']['pekerjaan'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Alamat</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['saksi1']['alamat'] ?? '' }}</div></div>
   </div>
 
   {{-- SAKSI II --}}
   <div class="section">
     <h2>Data Saksi II</h2>
-    <p><span class="label">Nama:</span> {{ $data['saksi2']['nama'] ?? '' }}</p>
-    <p><span class="label">NIK:</span> {{ $data['saksi2']['nik'] ?? '' }}</p>
-    <p><span class="label">Tanggal Lahir:</span> {{ $data['saksi2']['tanggal_lahir'] ?? '' }}</p>
-    <p><span class="label">Pekerjaan:</span> {{ $data['saksi2']['pekerjaan'] ?? '' }}</p>
-    <p><span class="label">Alamat:</span> {{ $data['saksi2']['alamat'] ?? '' }}</p>
+    <div class="row"><div class="cell-label">Nama</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['saksi2']['nama'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">NIK</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['saksi2']['nik'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Tanggal Lahir</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['saksi2']['tanggal_lahir'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Pekerjaan</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['saksi2']['pekerjaan'] ?? '' }}</div></div>
+    <div class="row"><div class="cell-label">Alamat</div><div class="cell-sep">:</div><div class="cell-value">{{ $data['saksi2']['alamat'] ?? '' }}</div></div>
   </div>
 
   {{-- TANDA TANGAN --}}

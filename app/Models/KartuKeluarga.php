@@ -11,21 +11,19 @@ class KartuKeluarga extends Model
 
     protected $table = 'kartu_keluarga';
     protected $primaryKey = 'no_kk';
-    public $incrementing = false; // karena no_kk bukan auto increment
+    public $incrementing = false;
     protected $keyType = 'string';
 
     protected $fillable = [
         'no_kk',
         'kepala_keluarga',
-        'alamat',
-        'rt',
-        'rw',
-        'kelurahan',
-        'kecamatan',
-        'kota',
-        'provinsi',
-        'kode_pos',
+        'alamat_id',
     ];
+
+    public function alamat()
+    {
+        return $this->belongsTo(Alamat::class, 'alamat_id');
+    }
 
     public function penduduk()
     {

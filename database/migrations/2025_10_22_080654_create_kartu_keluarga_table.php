@@ -9,16 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('kartu_keluarga', function (Blueprint $table) {
-            $table->string('no_kk', 20)->primary();
+            $table->string('no_kk', 16)->primary();
             $table->string('kepala_keluarga', 100);
-            $table->text('alamat');
-            $table->string('rt', 5);
-            $table->string('rw', 5);
-            $table->string('kelurahan', 50);
-            $table->string('kecamatan', 50);
-            $table->string('kota', 50);
-            $table->string('provinsi', 50);
-            $table->string('kode_pos', 10)->nullable();
+            $table->foreignId('alamat_id')->constrained('alamat')->onDelete('cascade');
             $table->timestamps();
         });
     }
